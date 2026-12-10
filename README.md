@@ -1,6 +1,6 @@
 # korean-dev-writing
 
-개발자가 쓰고 읽는 한국어 글(채팅 답변, 코드 주석, MR·이슈 본문, 기술 문서)을 다듬는 에이전트 스킬입니다. [Agent Skills](https://agentskills.io) 표준을 지원하는 에이전트(Claude Code, Codex, Antigravity 등)에서 쓸 수 있습니다.
+개발자가 쓰고 읽는 한국어 글(채팅 답변, 코드 주석, PR·이슈 본문, 기술 문서)을 다듬는 에이전트 스킬입니다. [Agent Skills](https://agentskills.io) 표준을 지원하는 에이전트(Claude Code, Codex, Antigravity 등)에서 쓸 수 있습니다.
 
 스킬 이름은 `korean-writing`입니다. 규칙은 실제로 지적받은 표현에서 모았고, 지적받은 적 없는 규칙은 넣지 않습니다. 금지어 목록처럼 기계적으로 바꾸지 않도록 「고치지 않는 것」을 함께 둡니다.
 

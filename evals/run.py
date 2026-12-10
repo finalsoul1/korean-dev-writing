@@ -17,7 +17,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 # The skill tells the writer to read reference.md for these; a tool-less session
 # cannot read files, so it is appended up front instead.
-DOC_GENRES = {"doc", "mr", "issue", "prd"}
+DOC_GENRES = {"doc", "pr", "issue", "prd"}
 
 PROMPT_REWRITE = (
     "아래 글은 {genre_ko}이다. korean-writing 기준으로 다듬어라. "
@@ -30,7 +30,7 @@ PROMPT_TRANSLATE = (
 )
 GENRE_KO = {
     "chat": "개발자 동료에게 보내는 채팅 답변", "comment": "코드 주석", "doc": "기술 문서",
-    "mr": "MR 본문", "issue": "이슈 본문", "prd": "PRD", "concept": "개념 설명",
+    "pr": "PR 본문", "issue": "이슈 본문", "prd": "PRD", "concept": "개념 설명",
 }
 
 

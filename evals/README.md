@@ -8,7 +8,7 @@
 
 | 필드 | 뜻 |
 |---|---|
-| `genre` | `chat` · `comment` · `doc` · `mr` · `issue` · `prd` · `concept` |
+| `genre` | `chat` · `comment` · `doc` · `pr` · `issue` · `prd` · `concept` |
 | `expect` | `fix`(고칠 곳이 있다) · `keep`(이미 자연스러워 거의 바뀌지 않아야 한다) · `compose`(사실만 주고 새로 쓰게 한다) · `translate`(영어 원문을 주고 번역하게 한다) |
 | `source` | `reported`(실제로 지적받은 문장을 일반 예시로 바꾼 것) · `past-reply`(과거 답변) · `synthetic` |
 | `must_keep` | 결과에 그대로 있어야 하는 문자열 |
@@ -28,7 +28,7 @@ python3 evals/score.py
 python3 evals/judge.py base new --blind   # 페이지만 만들려면 --no-llm 추가
 ```
 
-- `run.py`는 사례마다 도구와 사용자 설정이 없는 `claude -p` 세션을 따로 띄우고, 스킬 본문을 시스템 프롬프트에 붙입니다. `doc`·`mr`·`issue`·`prd`에는 `reference.md`도 붙입니다. 이미 있는 출력은 건너뛰므로 중단된 실행을 이어서 돌릴 수 있습니다.
+- `run.py`는 사례마다 도구와 사용자 설정이 없는 `claude -p` 세션을 따로 띄우고, 스킬 본문을 시스템 프롬프트에 붙입니다. `doc`·`pr`·`issue`·`prd`에는 `reference.md`도 붙입니다. 이미 있는 출력은 건너뛰므로 중단된 실행을 이어서 돌릴 수 있습니다.
 - `score.py`는 LLM 없이 지표를 계산합니다.
 - `judge.py`는 두 버전의 출력을 LLM에게 A/B 순서를 바꿔 두 번 비교하게 하고, 두 번 모두 같은 쪽을 고른 경우만 승리로 셉니다. `--blind`는 사람이 판정하는 `out/blind.html`을 만듭니다. 한 화면에 한 쌍씩 순서를 섞어 보여 주고, 원문 대비 바뀐 곳을 표시합니다. 클릭이나 키보드 1·2·3으로 고르면 마지막에 버전별 결과가 나옵니다. `--no-llm`을 주면 LLM 판정 없이 이 페이지만 만듭니다.
 
