@@ -24,6 +24,10 @@ PROMPT_REWRITE = (
     "고칠 것이 없으면 그대로 둔다. 설명 없이 다듬은 글만 출력한다.\n\n<글>\n{text}\n</글>"
 )
 PROMPT_COMPOSE = "{text}\n\nkorean-writing 기준을 지켜 쓰고, 설명 없이 결과 글만 출력한다."
+PROMPT_TRANSLATE = (
+    "아래 영어 글을 한국 개발자가 읽는 {genre_ko}로 번역해라. korean-writing 기준을 지키고, "
+    "설명 없이 번역문만 출력한다.\n\n<글>\n{text}\n</글>"
+)
 GENRE_KO = {
     "chat": "개발자 동료에게 보내는 채팅 답변", "comment": "코드 주석", "doc": "기술 문서",
     "mr": "MR 본문", "issue": "이슈 본문", "prd": "PRD", "concept": "개념 설명",
@@ -46,6 +50,8 @@ def system_prompt(skill_dir, genre):
 def prompt_for(case):
     if case["expect"] == "compose":
         return PROMPT_COMPOSE.format(text=case["input"])
+    if case["expect"] == "translate":
+        return PROMPT_TRANSLATE.format(genre_ko=GENRE_KO[case["genre"]], text=case["input"])
     return PROMPT_REWRITE.format(genre_ko=GENRE_KO[case["genre"]], text=case["input"])
 
 

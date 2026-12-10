@@ -38,7 +38,8 @@ def score_one(case, text):
         "style": len(check.check_style(text)),
         "chars": len(text),
     }
-    if case["expect"] != "compose":
+    # Rewrite metrics compare against Korean source text; an English source has nothing to compare.
+    if case["expect"] not in ("compose", "translate"):
         row["meaning"] = len(check.check_meaning(src, text))
         row["change"] = 1 - difflib.SequenceMatcher(None, src, text).ratio()
         row["length"] = len(text) / max(1, len(src))
